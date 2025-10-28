@@ -1,0 +1,35 @@
+@import "bootstrap-icons/font/bootstrap-icons.css";
+
+
+.carousel-caption {
+  bottom: 25%;
+}
+
+.carousel-caption h2 {
+  font-size: 2.5rem;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+section img {
+  transition: transform 0.2s;
+}
+
+section img:hover {
+  transform: scale(1.1);
+}
+
+.hide-scrollbar {
+  scrollbar-width: none; 
+  -ms-overflow-style: none; 
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none; 
+}
+
+.scroll-smooth {
+  scroll-behavior: smooth;
+}
+.card-body p.small {
+  min-height: 40px; 
+}

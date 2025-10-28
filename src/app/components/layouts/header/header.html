@@ -1,0 +1,79 @@
+<header class="bg-white shadow-sm">
+  <!-- Barra superior -->
+  <div class="bg-danger text-white text-center py-1 small">
+    <i class="bi bi-geo-alt-fill me-1"></i>
+    Elegí dónde recibir o retirar tus compras
+    <a href="#" class="text-white fw-bold ms-1 text-decoration-underline">Cambiar</a>
+  </div>
+
+  <!-- Barra principal -->
+  <div class="container d-flex align-items-center justify-content-between py-3">
+    <div class="d-flex align-items-center">
+      <i class="bi bi-cart4 fs-2 text-danger me-2"></i>
+      <h3 class="m-0 fw-bold text-danger">DOÑA<span class="text-dark">PINA</span></h3>
+    </div>
+
+    <!-- Buscador -->
+    <form [formGroup]="searchForm" (ngSubmit)="onSearch()" class="flex-grow-1 mx-4">
+      <div class="input-group">
+        <input
+          type="text"
+          formControlName="keyword"
+          class="form-control border-danger"
+          placeholder="¿Qué estás buscando?"
+        />
+        <button class="btn btn-danger" type="submit">
+          <i class="bi bi-search"></i>
+        </button>
+      </div>
+    </form>
+
+    <!-- Iconos -->
+    <div class="d-flex align-items-center">
+      <a
+  href="#"
+  class="text-dark me-4 text-decoration-none"
+  data-bs-toggle="modal"
+  data-bs-target="#loginModal"
+>
+  <i class="bi bi-person fs-5 me-1"></i> Mi cuenta
+</a>
+
+<app-login></app-login>
+      <a
+        href="#"
+        class="position-relative text-dark text-decoration-none"
+        data-bs-toggle="modal"
+        data-bs-target="#cartModal"
+      >
+        <i class="bi bi-cart3 fs-5"></i> Carrito
+        <span
+          class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-warning text-dark"
+        >
+          {{ cart.totalQuantity() }}
+        </span>
+      </a>
+      <app-cart-modal></app-cart-modal>
+    </div>
+  </div>
+
+  <!-- Barra de navegación -->
+<nav class="bg-light border-top">
+  <div class="container d-flex justify-content-around py-2 small fw-semibold">
+    @for (item of navItems; track $index) {
+      <a
+        [routerLink]="item.route"
+        routerLinkActive="active-link"
+        [routerLinkActiveOptions]="{ exact: true }"
+        class="nav-link px-3 py-1 rounded-pill text-decoration-none"
+      >
+        <i [class]="item.icon + ' me-1'"></i> {{ item.label }}
+      </a>
+    }
+  </div>
+</nav>
+
+
+
+
+</header>

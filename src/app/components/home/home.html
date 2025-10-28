@@ -1,0 +1,136 @@
+@if (products().length > 0) {
+  <section class="py-5 bg-white">
+    <div class="container">
+      <h4 class="fw-bold mb-4 text-danger">🔍 Resultados de búsqueda</h4>
+      <div class="row g-4">
+        @for (item of products(); track $index) {
+          <div class="col-6 col-md-3 col-lg-2">
+            <div class="card h-100 text-center p-2 shadow-sm">
+              <img
+                [src]="item.imageInfo?.thumbnailUrl ?? item.image ?? '/img/default.png'"
+                class="img-fluid mb-2"
+                [alt]="item.name"
+                style="height: 160px; object-fit: contain;"
+              />
+              <div class="card-body p-2 d-flex flex-column justify-content-between">
+                <div>
+                  <p class="small mb-2 fw-semibold">{{ item.name }}</p>
+                  <p class="fw-bold text-danger">
+${{ item.primaryOffer?.offerPrice || item.price || 0 }}
+                  </p>
+                </div>
+                <button
+                  class="btn btn-danger btn-sm w-100 mt-2"
+                  (click)="addToCart(item)"
+                >
+                  Agregar al carrito
+                </button>
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+}
+
+@if (loading()) {
+  <section class="text-center py-5">
+    <div class="spinner-border text-danger"></div>
+    <p class="mt-2">Buscando productos...</p>
+  </section>
+}
+
+
+
+<!-- Carrusel -->
+<div id="mainCarousel" class="carousel slide" data-bs-ride="carousel">
+  <div class="carousel-inner">
+
+    @for (item of carrousel; track $index) {
+    <div class="carousel-item" [class.active]="$index === 0">
+      <img [src]="item.img" class="d-block w-100" [alt]="item.name" />
+      <div class="carousel-caption d-none d-md-block">
+      </div>
+    </div>
+    }
+  </div>
+
+  <!-- Controles -->
+  <button class="carousel-control-prev" type="button" data-bs-target="#mainCarousel" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Anterior</span>
+  </button>
+
+  <button class="carousel-control-next" type="button" data-bs-target="#mainCarousel" data-bs-slide="next">
+    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Siguiente</span>
+  </button>
+</div>
+
+<!-- Categorías -->
+<section class="py-4 bg-white text-center">
+  <div class="container">
+    <div class="row justify-content-center g-4">
+      @for(item of categories; track item.name){
+      <div class="col-6 col-sm-4 col-md-2">
+        <img [src]="item.img" width="50" [alt]="item.name">
+        <p class="fw-semibold mt-2">{{item.name}}</p>
+      </div>
+      }
+    </div>
+  </div>
+</section>
+<!-- 🌟 Promos de la Semana -->
+<section class="py-5 bg-light position-relative">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <h4 class="fw-bold mb-0">🌟 Promos de la Semana</h4>
+      <button class="btn btn-outline-danger btn-sm">Ver todos</button>
+    </div>
+
+    <div class="d-flex overflow-auto scroll-smooth hide-scrollbar">
+      @for (promo of promos; track promo.name) {
+        <div
+          class="card shadow-sm border-0 text-center p-2 me-3 flex-shrink-0 h-100"
+          style="width: 180px; display: flex; flex-direction: column; justify-content: space-between;"
+        >
+          <div>
+            <div class="position-relative">
+              <span class="badge bg-danger position-absolute top-0 start-0 m-2">-25%</span>
+              <img [src]="promo.img" class="img-fluid" [alt]="promo.name" />
+            </div>
+            <div class="card-body p-2 d-flex flex-column justify-content-between">
+              <div>
+                <p class="fw-bold text-danger mb-1">{{ promo.newPrice | usdToArs }}</p>
+                <p class="text-decoration-line-through small text-secondary mb-2">
+                  {{ promo.oldPrice | usdToArs }}
+                </p>
+                <p class="small mb-3" style="min-height: 40px;">{{ promo.name }}</p>
+              </div>
+            </div>
+          </div>
+          <div class="mt-auto p-2">
+            <button class="btn btn-danger w-100" (click)="addToCart(promo)">Agregar</button>
+          </div>
+        </div>
+      }
+    </div>
+
+    <!-- Flechas -->
+    <button
+      class="btn btn-outline-danger position-absolute top-50 start-0 translate-middle-y"
+      (click)="scrollLeft()"
+    >
+      <i class="bi bi-chevron-left"></i>
+    </button>
+
+    <button
+      class="btn btn-outline-danger position-absolute top-50 end-0 translate-middle-y"
+      (click)="scrollRight()"
+    >
+      <i class="bi bi-chevron-right"></i>
+    </button>
+  </div>
+</section>
+<app-toast-success></app-toast-success>

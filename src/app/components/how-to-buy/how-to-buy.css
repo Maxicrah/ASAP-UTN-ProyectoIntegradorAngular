@@ -1,0 +1,10 @@
+@import "bootstrap-icons/font/bootstrap-icons.css";
+
+.card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 4px 10px rgba(220, 53, 69, 0.2);
+}

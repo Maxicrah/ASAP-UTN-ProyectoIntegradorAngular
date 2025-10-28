@@ -1,0 +1,149 @@
+@import "bootstrap-icons/font/bootstrap-icons.css";
+
+
+header .input-group input:focus {
+  box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.25);
+}
+
+header nav a:hover {
+  color: #dc3545;
+  transition: 0.2s;
+}
+
+.badge {
+  font-size: 0.7rem;
+}
+
+header .input-group input:focus {
+  box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.25);
+}
+
+header nav a:hover {
+  color: #dc3545;
+  transition: 0.2s;
+}
+
+.badge {
+  font-size: 0.7rem;
+}
+
+
+@media (max-width: 992px) {
+  header .container {
+    flex-wrap: wrap;
+  }
+
+  header h3 {
+    font-size: 1.3rem;
+  }
+
+  header .input-group input {
+    font-size: 0.9rem;
+  }
+
+  header .input-group button {
+    padding: 0.4rem 0.8rem;
+  }
+}
+
+@media (max-width: 768px) {
+  header .container {
+    flex-direction: column;
+    align-items: stretch !important;
+    gap: 0.5rem;
+  }
+
+  header h3 {
+    font-size: 1.1rem;
+  }
+
+  header .input-group {
+    width: 100%;
+  }
+
+  header .input-group input {
+    font-size: 0.9rem;
+  }
+
+  header a.text-dark.me-4 {
+    display: none !important;
+  }
+
+  header .d-flex.align-items-center.justify-content-end {
+    justify-content: center !important;
+  }
+
+  header nav .nav-links {
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    gap: 1rem;
+    padding-bottom: 0.5rem;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  header nav .nav-links a {
+    flex: 0 0 auto;
+  }
+}
+
+@media (max-width: 400px) {
+  header h3 {
+    font-size: 1rem;
+  }
+
+  header .input-group input {
+    padding: 0.4rem;
+  }
+
+  header .input-group button {
+    padding: 0.4rem 0.6rem;
+  }
+
+  header nav a {
+    font-size: 0.8rem;
+  }
+}
+
+
+header nav a {
+  color: #212529;
+  transition: all 0.3s ease;
+}
+
+header nav .nav-link {
+  color: #dc3545; 
+  background-color: #fff; 
+  border: 1px solid #dc3545; 
+  transition: all 0.3s ease;
+  border-radius: 20px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-weight: 500;
+}
+
+
+header nav .nav-link:hover {
+  background-color: #dc3545; 
+  color: #fff !important; 
+  transform: translateY(-1px);
+  box-shadow: 0 3px 6px rgba(220, 53, 69, 0.25);
+}
+
+header nav .nav-link.active-link {
+  background-color: #dc3545 !important;
+  color: #fff !important;
+  font-weight: 600;
+  box-shadow: 0 4px 10px rgba(220, 53, 69, 0.3);
+}
+
+header nav .nav-link i {
+  color: #dc3545;
+  transition: color 0.3s ease;
+}
+
+header nav .nav-link.active-link i,
+header nav .nav-link:hover i {
+  color: #fff !important;
+}
